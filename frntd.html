@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Health Report Simplifier</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #e0f7fa, #ffffff);
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        textarea {
+            width: 80%;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            width: 70%;
+            margin-left: auto;
+            margin-right: auto;
+            white-space: pre-line;
+            background: white;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🧬 Health Report Simplifier</h1>
+
+<p><b>🤖 AI Analysis Result:</b></p>
+
+<textarea id="report" rows="12"
+placeholder="Paste your medical report here..."></textarea>
+
+<br><br>
+
+<button onclick="loadDemo()">Load Sample Report</button>
+<button onclick="analyze()">Analyze</button>
+
+<h3>Result:</h3>
+<div id="output"></div>
+
+<p style="color:red; margin-top:20px;">
+⚠️ This is not a medical diagnosis. Always consult a doctor.
+</p>
+
+<script>
+function loadDemo() {
+    document.getElementById("report").value =
+`Hemoglobin: 9 g/dL (Low)
+Glucose: 180 mg/dL (High)
+Cholesterol: High`;
+}
+
+function analyze() {
+    let report = document.getElementById("report").value.toLowerCase();
+    let result = "";
+
+    function addBlock(title, status, message, advice) {
+        result += "🔹 " + title + "\n";
+        result += "Status: " + status + "\n";
+        result += message + "\n";
+        result += "👉 Advice: " + advice + "\n\n";
+    }
+
+    if (report.includes("hemoglobin") && (report.includes("low") || report.includes("9"))) {
+        addBlock(
+            "Hemoglobin",
+            "🔴 Needs Attention",
+            "Your hemoglobin level appears low. This may indicate anemia.",
+            "Eat iron-rich foods like spinach, beetroot, dates."
+        );
+    }
+
+    if (report.includes("glucose") || report.includes("sugar")) {
+        addBlock(
+            "Blood Sugar",
+            "🟡 Moderate",
+            "Your sugar levels may be high.",
+            "Reduce sugar intake and monitor regularly."
+        );
+    }
+
+    if (report.includes("cholesterol")) {
+        addBlock(
+            "Cholesterol",
+            "🟡 Moderate",
+            "Cholesterol imbalance detected.",
+            "Avoid oily food and exercise daily."
+        );
+    }
+
+    if (result === "") {
+        result = "🟢 No major issues detected.\n\n⚠️ This is a demo. Consult a doctor.";
+    }
+
+    document.getElementById("output").innerText = result;
+}
+</script>
+
+</body>
+</html>
